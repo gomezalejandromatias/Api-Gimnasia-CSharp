@@ -46,5 +46,56 @@ namespace ApiGimnasiaAndroid.Dao
             }
         }
 
+        public void GuardarPersona(Persona persona)
+        {
+
+              Conexion conexion = new Conexion();
+
+            try
+            {
+
+                conexion.SetearConsulta("insert into Persona (Nombre, Edad, PesoActual, Altura, Objetivo, Enfermedades, Molestias) values(@Nombre, @Edad, @PesoActual, @Altura, @Objetivo, @Enfermedades, @Molestias)");
+
+
+
+                conexion.SetearParametro("@Nombre", persona.Nombre);
+                conexion.SetearParametro("@Edad", persona.Edad);
+                conexion.SetearParametro("@PesoActual", persona.PesoActual);
+                conexion.SetearParametro("@Altura", persona.Altura);
+                conexion.SetearParametro("@Objetivo", persona.Objetivo);
+                conexion.SetearParametro("@Enfermedades", persona.Enfermedades);
+                conexion.SetearParametro("@Molestias", persona.Molestias);
+
+                conexion.EjecutarAccion();
+
+
+
+
+
+
+
+
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+
+            finally
+            {
+                conexion.CerrarConexion();
+            }
+
+
+
+
+
+
+
+
+
+        }
+
     }
 }

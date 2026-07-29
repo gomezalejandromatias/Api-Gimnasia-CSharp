@@ -30,8 +30,16 @@ namespace ApiGimnasiaAndroid.Controllers
         }
 
         // POST api/values
-        public void Post([FromBody] string value)
+        public void Post([FromBody] Persona persona)
         {
+            PersonaDao personaDao = new PersonaDao();
+
+
+            personaDao.GuardarPersona(persona);
+
+            
+
+
         }
 
         // PUT api/values/5
