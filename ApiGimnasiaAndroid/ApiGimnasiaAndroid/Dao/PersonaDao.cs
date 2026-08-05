@@ -54,10 +54,11 @@ namespace ApiGimnasiaAndroid.Dao
             try
             {
 
-                conexion.SetearConsulta("insert into Persona (Nombre, Edad, PesoActual, Altura, Objetivo, Enfermedades, Molestias) values(@Nombre, @Edad, @PesoActual, @Altura, @Objetivo, @Enfermedades, @Molestias)");
+                conexion.SetearConsulta("insert into Persona (IdUsuario,Nombre, Edad, PesoActual, Altura, Objetivo, Enfermedades, Molestias) values(@IdUsuario,@Nombre, @Edad, @PesoActual, @Altura, @Objetivo, @Enfermedades, @Molestias)");
 
 
 
+                conexion.SetearParametro("@IdUsuario", 2); // Temporal
                 conexion.SetearParametro("@Nombre", persona.Nombre);
                 conexion.SetearParametro("@Edad", persona.Edad);
                 conexion.SetearParametro("@PesoActual", persona.PesoActual);
@@ -79,7 +80,7 @@ namespace ApiGimnasiaAndroid.Dao
             catch (Exception ex)
             {
 
-                throw ex;
+                throw ;
             }
 
             finally
